@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1eee6" />
+    <meta
+      name="description"
+      content="Penlab is a simple in-browser code playground. Write HTML, CSS and JavaScript (plus Markdown, Pug, SCSS, LESS, Stylus, TypeScript, Babel and CoffeeScript), watch the live preview, save pens, and share them with a link."
+    />
+    <title>Penlab — a live code playground</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('penlab.settings.v1') || '{}');
+          document.documentElement.dataset.theme =
+            saved && saved.theme === 'dark' ? 'dark' : 'light';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

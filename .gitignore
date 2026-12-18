@@ -9,3 +9,4 @@ dist-ssr
 shots/
 .sites/
 .penlab-sites.json
+site-worker.mjs
